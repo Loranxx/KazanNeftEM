@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manager - Kazan Neft</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo-mark">KN</div>
+        <a class="nav-item active"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg></a>
+        <a id="btnLogout" class="nav-item logout-btn"><svg viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59z"/></svg></a>
+    </nav>
+
+    <main class="main-wrapper">
+    <header style="margin-bottom: 50px;">
+        <div>
+            <h1 style="letter-spacing: -1px;">Overview</h1>
+            <p class="subtitle">Manage maintenance tickets.</p>
+        </div>
+    </header>
+
+    <div class="dashboard-grid">
+        <!-- Left Column: Open Requests -->
+        <div class="requests-column">
+            <div class="column-header">
+                <h2 style="margin: 0;">Open Requests</h2>
+            </div>
+            
+            <div id="requestListContainer" class="asset-list">
+                <!-- JS will fill this -->
+            </div>
+        </div>
+
+        <!-- Right Column: Statistics -->
+        <div class="stats-column">
+            <div class="column-header">
+                <h2 style="margin: 0; opacity: 0;">Stats</h2> <!-- Invisible header to maintain alignment -->
+            </div>
+
+            <div class="card" style="text-align:center">
+                <h2 style="font-size: 2rem; margin-bottom: 5px;">11</h2>
+                <span class="subtitle" style="font-weight: 500;">Pending</span>
+            </div>
+
+            <div class="card" style="text-align:center">
+                <h2 style="font-size: 2rem; margin-bottom: 5px;">4</h2>
+                <span class="subtitle" style="font-weight: 500;">In Progress</span>
+            </div>
+            
+            <!-- Added a little extra flavor from your concept image -->
+            <div class="card legend-card" style="background: #000; color: #fff; margin-top: 10px;">
+                <p style="font-size: 0.85rem; line-height: 1.6;">Click <strong>Manage</strong> on any ticket to assign parts and close the record.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+    <!-- MANAGE REQUEST MODAL (Replaces request-details.html) -->
+    <div id="manageModal" class="modal-overlay">
+        <div class="modal-box" style="width: 700px;">
+            <h3 class="modal-title">Resolve Ticket</h3>
+            <p class="modal-body" style="margin-bottom:10px">Asset: <strong id="mAsset" style="color:black">---</strong></p>
+            <p class="modal-body" style="font-size:0.8rem">Ticket ID: <span id="mId"></span></p>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" id="mStart">
+                </div>
+                <div class="form-group">
+                    <label>Completion Date</label>
+                    <input type="date" id="mEnd">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Technician Note</label>
+                <textarea id="mNote" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Add Parts</label>
+                <div style="display:flex; gap:10px;">
+                    <select id="mPartSelect"></select>
+                    <input type="number" id="mPartAmount" value="1" style="width:80px">
+                    <button id="btnAddPart" class="btn" style="background:#eee">+</button>
+                </div>
+            </div>
+
+            <!-- Mini Table for Parts -->
+            <div style="background:#f9f9f9; padding:15px; border-radius:15px; margin-bottom:20px;">
+                <table style="width:100%; font-size:0.9rem;">
+                    <thead><tr style="text-align:left; color:#999"><th>Part</th><th>Qty</th><th></th></tr></thead>
+                    <tbody id="mPartsTable"></tbody>
+                </table>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button id="btnSubmitUpdate" class="btn btn-black" style="flex:1">Complete Ticket</button>
+                <button onclick="closeModal('manageModal')" class="btn" style="flex:1; background:#f0f0f0;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION MODAL -->
+    <div id="notifyModal" class="modal-overlay">
+        <div class="modal-box" style="width: 350px; text-align: center;">
+            <h3 class="modal-title">System</h3>
+            <p id="notifyMessage" class="modal-body">Text</p>
+            <button onclick="closeModal('notifyModal')" class="btn btn-black">Okay</button>
+        </div>
+    </div>
+
+    <script src="manager.js"></script>
+    <script>
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        window.alert = function(msg) {
+            document.getElementById('notifyMessage').innerText = msg;
+            openModal('notifyModal');
+        }
+    </script>
+</body>
+</html>

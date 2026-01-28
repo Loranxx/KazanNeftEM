@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Maintenance Ticket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <h1>Kazan Neft</h1>
+        <a class="nav-link" onclick="history.back()">Back to Fleet</a>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h2>Submit EM Request</h2>
+        </header>
+
+        <div class="card">
+            <fieldset>
+                <legend>Target Equipment</legend>
+                <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:20px;">
+                    <div><small style="color:#64748b">Serial</small><br><strong id="assetSN"></strong></div>
+                    <div><small style="color:#64748b">Name</small><br><strong id="assetName"></strong></div>
+                    <div><small style="color:#64748b">Dept</small><br><strong id="assetDept"></strong></div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Incident Details</legend>
+                <label style="font-size:0.8rem; font-weight:600">Priority Level</label>
+                <select id="priority" style="margin-bottom:20px">
+                    <option value="Normal">Normal</option>
+                    <option value="High">High</option>
+                    <option value="Very High">Very High</option>
+                </select>
+
+                <label style="font-size:0.8rem; font-weight:600">Description of Emergency</label>
+                <textarea id="description" rows="4" style="margin-bottom:20px"></textarea>
+
+                <label style="font-size:0.8rem; font-weight:600">Other Considerations</label>
+                <textarea id="considerations" rows="2"></textarea>
+            </fieldset>
+
+            <div style="display:flex; justify-content:center; gap:20px;">
+                <button id="btnSend" class="btn-primary" style="width:200px">Submit Ticket</button>
+                <button onclick="history.back()" style="background:#f1f5f9; width:200px">Cancel</button>
+            </div>
+        </div>
+    </main>
+    <script src="new-request.js"></script>
+</body>
+</html>

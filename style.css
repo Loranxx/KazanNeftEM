@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-body: #F2F6F9;
+    --sidebar-bg: #000000;
+    --card-bg: #FFFFFF;
+    --text-main: #1A1A1A;
+    --text-muted: #8E9297;
+    --accent: #000000;
+    --accent-hover: #333333;
+    --danger: #FF4D4D;
+    --warning-bg: #FFF0F0;
+    --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.08);
+    --radius-l: 30px;
+    --radius-m: 20px;
+    --radius-s: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    overflow: hidden; /* Prevent body scroll, let content scroll */
+}
+
+/* --- SIDEBAR (The Black Pill) --- */
+.sidebar {
+    width: 100px; /* Slim sidebar */
+    background: var(--sidebar-bg);
+    color: white;
+    margin: 20px;
+    border-radius: var(--radius-l);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0;
+    flex-shrink: 0;
+}
+
+.logo-mark {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 60px;
+}
+
+.nav-item {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #666;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+.nav-item svg { width: 24px; height: 24px; fill: currentColor; }
+
+.logout-btn {
+    margin-top: auto;
+    color: var(--danger);
+}
+
+/* --- MAIN CONTENT AREA --- */
+.main-wrapper {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+header {
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 { font-size: 2rem; font-weight: 700; }
+h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; }
+.subtitle { color: var(--text-muted); font-weight: 400; font-size: 1rem; }
+
+/* --- CARDS & GRID --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr; /* Main list vs Stats/Legend */
+    gap: 30px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius-l);
+    padding: 30px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* --- LIST ITEMS (The "Courses" Look) --- */
+.asset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.asset-item {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 20px;
+    border-radius: var(--radius-m);
+    transition: 0.3s;
+    border: 1px solid transparent;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.asset-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.asset-icon {
+    width: 50px;
+    height: 50px;
+    background: #F2F6F9;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 20px;
+    font-size: 1.2rem;
+}
+
+.asset-info { flex: 1; }
+.asset-sn { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+.asset-name { font-size: 1rem; font-weight: 600; }
+
+.asset-meta {
+    text-align: right;
+    min-width: 120px;
+}
+.asset-stat { font-weight: 700; font-size: 0.9rem; }
+.asset-label { font-size: 0.75rem; color: var(--text-muted); }
+
+/* --- CRITICAL STATE (Legend Logic) --- */
+.asset-item.critical {
+    border-left: 5px solid var(--danger);
+    background: #FFF9F9;
+}
+.asset-item.critical .asset-icon { background: #FFECEC; color: var(--danger); }
+
+/* --- LEGEND WIDGET --- */
+.legend-card {
+    background: var(--sidebar-bg); /* Black card like in design */
+    color: white;
+    text-align: center;
+}
+.legend-icon { font-size: 3rem; margin-bottom: 10px; }
+
+/* --- BUTTONS --- */
+.btn {
+    padding: 12px 24px;
+    border-radius: 50px; /* Pill buttons */
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+.btn-black { background: black; color: white; }
+.btn-black:hover { background: #333; transform: scale(1.05); }
+
+/* --- MODALS (Replacing Alerts) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(220, 225, 230, 0.8); /* Glass effect */
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.modal-overlay.active { display: flex; opacity: 1; }
+
+.modal-box {
+    background: white;
+    width: 500px;
+    padding: 40px;
+    border-radius: var(--radius-l);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    transform: translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-box { transform: translateY(0); }
+
+.modal-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; }
+.modal-body { color: var(--text-muted); margin-bottom: 30px; }
+
+/* Form Styles inside Modal */
+.form-group { margin-bottom: 20px; }
+label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); }
+input, select, textarea {
+    width: 100%;
+    padding: 15px;
+    background: #F2F6F9;
+    border: none;
+    border-radius: var(--radius-s);
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+input:focus, textarea:focus { outline: 2px solid black; background: white; }
+
+/* Login Specific */
+.login-body { height: 100vh; display: flex; justify-content: center; align-items: center; background: #fff; }
+.login-card-center { width: 400px; padding: 40px; border-radius: var(--radius-l); box-shadow: var(--shadow-soft); background: #fff; border: 1px solid #f0f0f0; }
+.logo-mark {
+    font-size: 2.2rem;
+    font-weight: 800; /* Extra bold */
+    margin-bottom: 60px;
+    letter-spacing: -2px; /* Makes the letters overlap slightly for a modern look */
+    color: white;
+}
+/* --- NEUMORPHIC AUTH LAYOUT --- */
+
+body.auth-page {
+    background-color: #e0e5ec; /* The specific base color for Neumorphism */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.login-card-neumorphic {
+    background-color: #e0e5ec;
+    width: 400px;
+    padding: 50px 40px;
+    border-radius: 40px;
+    /* Elevated Shadow */
+    box-shadow: 20px 20px 60px #bebebe, 
+               -20px -20px 60px #ffffff;
+    text-align: center;
+}
+
+.login-card-neumorphic h1 {
+    font-size: 2.2rem;
+    color: #444;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+/* Recessed Input Fields (Concave look) */
+.neumorphic-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: #e0e5ec;
+    padding: 20px;
+    border-radius: 50px; /* Pill shape from your image */
+    margin-bottom: 25px;
+    color: #444;
+    font-size: 1rem;
+    box-shadow: inset 6px 6px 12px #bec3c9, 
+                inset -6px -6px 12px #fdffff;
+    transition: all 0.2s ease;
+}
+
+/* Elevated Button (Convex look) */
+.neumorphic-btn {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: #e0e5ec;
+    padding: 20px;
+    border-radius: 50px;
+    margin-top: 20px;
+    font-weight: 800;
+    color: #333;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 6px 6px 12px #bec3c9, 
+               -6px -6px 12px #fdffff;
+    transition: all 0.2s ease;
+}
+
+.neumorphic-btn:active {
+    /* Push in effect on click */
+    box-shadow: inset 4px 4px 8px #bec3c9, 
+                inset -4px -4px 8px #fdffff;
+    transform: scale(0.98);
+}

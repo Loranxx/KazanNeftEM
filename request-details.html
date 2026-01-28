@@ -1,0 +1,80 @@
+<div class="main-container">
+    <header>
+        <h2>Maintenance Command</h2>
+        <button id="btnCancel" class="btn-small">Back to Dashboard</button>
+    </header>
+
+    <div class="content-box">
+        <fieldset>
+            <legend>Asset Telemetry</legend>
+            <div class="asset-info-grid">
+                <div class="info-item">
+                    <span class="info-label">Unit Serial</span>
+                    <span class="info-value" id="assetSN">---</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Model Name</span>
+                    <span class="info-value" id="assetName">---</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Deployment Dept.</span>
+                    <span class="info-value" id="assetDept">---</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">System Ticket ID</span>
+                    <span class="info-value" id="debugID" style="color:var(--primary)">---</span>
+                </div>
+            </div>
+        </fieldset>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <fieldset>
+                <legend>Temporal Data</legend>
+                <div style="margin-bottom: 15px;">
+                    <label class="info-label">Maintenance Start</label>
+                    <input type="date" id="startDate">
+                </div>
+                <div>
+                    <label class="info-label">Final Completion</label>
+                    <input type="date" id="endDate">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Resolution Log</legend>
+                <label class="info-label">Technician Diagnostics</label>
+                <textarea id="techNote" rows="5" placeholder="Document the repair process..."></textarea>
+            </fieldset>
+        </div>
+
+        <fieldset>
+            <legend>Allocated Inventory</legend>
+            <div style="display:flex; gap:16px; align-items:flex-end; margin-bottom: 20px;">
+                <div style="flex:2">
+                    <label class="info-label">Hardware Selection</label>
+                    <select id="partSelect"></select>
+                </div>
+                <div style="flex:0.5">
+                    <label class="info-label">Units</label>
+                    <input type="number" id="partAmount" value="1">
+                </div>
+                <button id="btnAddPart" style="background:var(--success)">+ Register Part</button>
+            </div>
+
+            <table id="partsTable">
+                <thead>
+                    <tr class="header-row">
+                        <th>Component Identifier</th>
+                        <th>Quantity Used</th>
+                        <th style="text-align:right">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="partsTableBody"></tbody>
+            </table>
+        </fieldset>
+
+        <div style="display:flex; justify-content:center; margin-top: 30px;">
+            <button id="btnSubmit" style="padding: 18px 80px; font-size: 1.1rem; border-radius: 50px;">Resolve and Finalize Ticket</button>
+        </div>
+    </div>
+</div>
